@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIRAY — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0A0A0A;
+  --ink-2: #1A1A1A;
+  --muted: #6B7280;
+  --muted-2: #9CA3AF;
+  --border: #E5E7EB;
+  --surface: #F9FAFB;
+  --white: #FFFFFF;
+  --accent: #0F4FBF;
+  --accent-light: #EEF4FF;
+  --accent-mid: #1857C4;
+  --green: #166534;
+  --green-bg: #F0FDF4;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--white);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── LAYOUT ── */
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ── LEFT PANEL ── */
+.left {
+  background: var(--accent);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 500px 500px at 110% 10%, rgba(255,255,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 600px at -10% 90%, rgba(0,0,0,0.15) 0%, transparent 60%);
+}
+
+.left-content { position: relative; z-index: 1; }
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 64px;
+}
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(255,255,255,0.15);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4px; padding: 9px;
+}
+.logo-mark span {
+  border-radius: 2px; background: white;
+}
+.logo-mark span:last-child { opacity: 0.4; }
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 800;
+  color: white; letter-spacing: 0.04em;
+}
+
+.left h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.5vw, 46px);
+  font-weight: 800; line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: white; margin-bottom: 20px;
+}
+.left h1 span {
+  display: block;
+  opacity: 0.5;
+}
+
+.left-desc {
+  font-size: 16px; line-height: 1.7;
+  color: rgba(255,255,255,0.72);
+  max-width: 380px; margin-bottom: 48px;
+}
+
+.pain-points {
+  display: flex; flex-direction: column; gap: 14px;
+  margin-bottom: 56px;
+}
+.pain-point {
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.pain-dot {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 2px;
+}
+.pain-dot svg { color: rgba(255,255,255,0.8); }
+.pain-point p {
+  font-size: 14px; color: rgba(255,255,255,0.72);
+  line-height: 1.55;
+}
+.pain-point p strong {
+  color: white; font-weight: 500; display: block;
+  margin-bottom: 2px;
+}
+
+.left-footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 24px;
+}
+.counter-label {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.counter-val {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 800; color: white;
+}
+.counter-sub {
+  font-size: 13px; color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+
+/* ── RIGHT PANEL ── */
+.right {
+  background: var(--white);
+  padding: 48px 56px;
+  display: flex; flex-direction: column;
+  justify-content: center;
+}
+
+.right-inner { max-width: 420px; }
+
+.step-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent-light); color: var(--accent);
+  font-size: 12px; font-weight: 600;
+  padding: 5px 14px; border-radius: 100px;
+  margin-bottom: 24px; letter-spacing: 0.02em;
+}
+.step-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.right h2 {
+  font-family: var(--font-display);
+  font-size: 28px; font-weight: 800;
+  color: var(--ink); line-height: 1.2;
+  letter-spacing: -0.02em; margin-bottom: 10px;
+}
+.right-sub {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.65; margin-bottom: 32px;
+}
+
+/* ── FORM ── */
+.form { display: flex; flex-direction: column; gap: 16px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 13px; font-weight: 500; color: var(--ink-2);
+}
+.field input,
+.field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 14px; color: var(--ink);
+  background: white;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none; -webkit-appearance: none;
+}
+.field input::placeholder { color: var(--muted-2); }
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15,79,191,0.08);
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%239CA3AF' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.field select option[value=""] { color: var(--muted-2); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.submit-btn {
+  width: 100%; height: 48px;
+  background: var(--accent); color: white;
+  border: none; border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 15px; font-weight: 500;
+  cursor: pointer; margin-top: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background 0.15s, transform 0.1s;
+}
+.submit-btn:hover { background: var(--accent-mid); }
+.submit-btn:active { transform: scale(0.99); }
+.submit-btn:disabled {
+  opacity: 0.6; cursor: not-allowed; transform: none;
+}
+
+.spinner {
+  width: 18px; height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.privacy-note {
+  font-size: 12px; color: var(--muted-2);
+  text-align: center; margin-top: 12px; line-height: 1.5;
+}
+
+/* ── SUCCESS STATE ── */
+.success-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 0;
+}
+.success-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--green-bg);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.success-state h3 {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 800;
+  color: var(--ink); margin-bottom: 10px;
+}
+.success-state p {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.65; margin-bottom: 24px;
+}
+.whatsapp-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #25D366; color: white;
+  padding: 12px 24px; border-radius: var(--radius);
+  font-size: 15px; font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.whatsapp-btn:hover { background: #20BB5A; }
+.whatsapp-note {
+  font-size: 12px; color: var(--muted-2);
+  margin-top: 10px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .left {
+    padding: 40px 28px 48px;
+    min-height: auto;
+  }
+  .left h1 { font-size: 32px; }
+  .logo { margin-bottom: 40px; }
+  .pain-points { margin-bottom: 40px; }
+  .right { padding: 40px 28px 56px; }
+  .right-inner { max-width: 100%; }
+  .field-row { grid-template-columns: 1fr; }
+}
+
+/* ── FADE IN ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.logo { animation: fadeUp 0.5s ease both; }
+.left h1 { animation: fadeUp 0.5s 0.06s ease both; }
+.left-desc { animation: fadeUp 0.5s 0.12s ease both; }
+.pain-points { animation: fadeUp 0.5s 0.18s ease both; }
+.left-footer { animation: fadeUp 0.5s 0.24s ease both; }
+.step-tag { animation: fadeUp 0.5s 0.1s ease both; }
+.right h2 { animation: fadeUp 0.5s 0.16s ease both; }
+.right-sub { animation: fadeUp 0.5s 0.22s ease both; }
+.form { animation: fadeUp 0.5s 0.28s ease both; }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="left">
+    <div class="left-bg"></div>
+    <div class="left-content">
+      <div class="logo">
+        <div class="logo-mark">
+          <span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <span class="logo-name">RIRAY</span>
+      </div>
+
+      <h1>
+        Your shortlet,
+        <span>finally under</span>
+        control.
+      </h1>
+
+      <p class="left-desc">
+        RIRAY is a shortlet management platform built specifically for Nigerian property operators — from booking to payment to guest checkout, all in one place.
+      </p>
+
+      <div class="pain-points">
+        <div class="pain-point">
+          <div class="pain-dot">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p><strong>No more double bookings</strong>Airbnb, Booking.com, and WhatsApp synced in one live calendar.</p>
+        </div>
+        <div class="pain-point">
+          <div class="pain-dot">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p><strong>Payments in naira</strong>Collect via Paystack or Flutterwave. Bookings confirm automatically.</p>
+        </div>
+        <div class="pain-point">
+          <div class="pain-dot">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p><strong>Know your real profit</strong>Track diesel, cleaning, and water costs per property. See what you actually earn.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="left-footer">
+      <div class="counter-label">People already waiting</div>
+      <div class="counter-val" id="counter">—</div>
+      <div class="counter-sub">Be one of the first to get access</div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT PANEL ── -->
+  <div class="right">
+    <div class="right-inner">
+
+      <div class="step-tag">
+        <span class="step-dot"></span>
+        Now accepting early access
+      </div>
+
+      <h2>Join the waitlist</h2>
+      <p class="right-sub">
+        We're building RIRAY in Lagos and want to get it right. Join early and help shape what gets built — early members get 3 months free at launch.
+      </p>
+
+      <!-- FORM -->
+      <form class="form" id="waitlistForm">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Chidi Okafor" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="chidi@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">WhatsApp number</label>
+            <input type="tel" id="phone" name="phone" placeholder="0801 234 5678" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="properties">How many properties do you manage?</label>
+          <select id="properties" name="properties" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="1-3">1 – 3 properties</option>
+            <option value="3-10">3 – 10 properties</option>
+            <option value="10+">10+ properties</option>
+            <option value="0">I don't have one yet — planning to start</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tool">What do you currently use to manage bookings?</label>
+          <select id="tool" name="tool" required>
+            <option value="" disabled selected>Select an option</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Excel / Google Sheets">Excel / Google Sheets</option>
+            <option value="Airbnb app only">Airbnb app only</option>
+            <option value="Another tool">Another tool</option>
+            <option value="Nothing yet">Nothing yet</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span id="btnText">Reserve my early access</span>
+          <svg id="btnArrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div class="spinner" id="spinner"></div>
+        </button>
+
+        <p class="privacy-note">No spam. No credit card. Just early access to RIRAY when we launch.</p>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M4 14L10.5 20.5L24 7" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>You're on the list!</h3>
+        <p>We'll reach out on WhatsApp when RIRAY is ready for early access. You're getting <strong>3 months free</strong> at launch.</p>
+        <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 1.5C5.3 1.5 1.5 5.3 1.5 10c0 1.5.4 2.9 1.1 4.2L1.5 18.5l4.4-1.1C7.1 18.1 8.5 18.5 10 18.5c4.7 0 8.5-3.8 8.5-8.5S14.7 1.5 10 1.5z" stroke="white" stroke-width="1.3" fill="none"/><path d="M7.5 6.5c.2.5 1 2 1 2s-.5.8 0 1.5 2 2 2 2 .8-.2 1.5 0 1.5 1 1.5 1" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Join our WhatsApp community
+        </a>
+        <p class="whatsapp-note">Get updates and be first to know when we launch</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzdAws3adduyy8cAdVFihIxGfPMO-R1piuH9793mVHkVrCyfXKVIizPU1XhsRc4Y0NYyQ/exec';
+
+  // Animate counter
+  function animateCounter(target, duration) {
+    const el = document.getElementById('counter');
+    let start = 0;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.textContent = Math.floor(start).toLocaleString();
+    }, 16);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    animateCounter(12, 1200);
+  });
+
+  function showSuccess(name, properties) {
+    document.getElementById('waitlistForm').style.display = 'none';
+    const success = document.getElementById('successState');
+    success.style.display = 'flex';
+    const msg = encodeURIComponent(`Hi! I just joined the RIRAY waitlist. My name is ${name} and I manage ${properties} properties.`);
+    document.getElementById('whatsappBtn').href = `https://wa.me/YOUR_WHATSAPP_NUMBER?text=${msg}`;
+  }
+
+  function showError() {
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnArrow = document.getElementById('btnArrow');
+    const spinner = document.getElementById('spinner');
+    btn.disabled = false;
+    btnText.textContent = 'Reserve my early access';
+    btnArrow.style.display = 'block';
+    spinner.style.display = 'none';
+    alert('Something went wrong. Please try again.');
+  }
+
+  document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnArrow = document.getElementById('btnArrow');
+    const spinner = document.getElementById('spinner');
+
+    const name       = document.getElementById('name').value.trim();
+    const email      = document.getElementById('email').value.trim();
+    const phone      = document.getElementById('phone').value.trim();
+    const properties = document.getElementById('properties').value;
+    const tool       = document.getElementById('tool').value;
+
+    // Loading state
+    btn.disabled = true;
+    btnText.textContent = 'Saving your spot...';
+    btnArrow.style.display = 'none';
+    spinner.style.display = 'block';
+
+    // Build form-encoded body — most reliable method for Google Apps Script
+    const params = new URLSearchParams({ name, email, phone, properties, tool });
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: params.toString()
+    })
+    .then(() => {
+      // no-cors always resolves — treat resolve as success
+      showSuccess(name, properties);
+    })
+    .catch(() => {
+      showError();
+    });
+  });
+</script>
+
+</body>
+</html>
